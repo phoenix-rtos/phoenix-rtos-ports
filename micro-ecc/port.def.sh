@@ -37,13 +37,9 @@ p_prepare() {
 p_build() {
 	local -a cflagsArray
 	IFS=" " read -r -a cflagsArray <<<"${CFLAGS:?}"
-	cflagsArray+=(
-		"-DuECC_OPTIMIZATION_LEVEL=2" # highest optimization level without assembly code
-		"-DuECC_POSIX=1"              # use /dev/urandom as RNG source
-	)
 	(
 		set -e
-		"${CC:?}" "${cflagsArray[@]}" -I"${PREFIX_H:?}" -c uECC.c -o uECC.o
+		"${CC:?}" "${OLVL:--Os}" "${cflagsArray[@]}" -I"${PREFIX_H:?}" -c uECC.c -o uECC.o
 		"${AR:?}" rcs libuecc.a uECC.o
 		install -p -t "${PREFIX_A:?}" libuecc.a
 		install -p -t "${PREFIX_H:?}" uECC.h
