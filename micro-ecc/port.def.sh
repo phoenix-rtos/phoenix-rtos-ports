@@ -5,8 +5,8 @@
 	ports_api=1
 
 	name="micro_ecc"
-	commit="541b3a78026420a3e369c4c9281c396b5e531113"
-	version_base="1.1.0"
+	commit="76fda53af41aed0a5b372227be65f69fcb502400"
+	version_base="1.2.0"
 	version="${version_base}+git.${commit:0:8}"
 	desc="A small and fast ECDH and ECDSA implementation for 8-bit, 32-bit, and 64-bit processors."
 	cpe23="cpe:2.3:a:micro-ecc_project:micro-ecc:${version_base}:*:*:*:*:*:*:*"
@@ -16,8 +16,8 @@
 
 	src_path="micro-ecc-${commit}"
 
-	size="90435"
-	sha256="48b36c6ae7401dd27f5b478764cad8e42ca601e4e81f9984d07ec1c7f1251329"
+	size="90607"
+	sha256="75fa48c2122e16d638971a8901c72c6262afa9dbfc15161958899c9f1efba221"
 	license="BSD-2-Clause"
 	license_file="LICENSE.txt"
 
